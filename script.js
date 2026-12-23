@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.setAttribute('data-index', index);
             card.innerHTML = `
                 <div class="equip-img-wrap">
-                    <img src="${data.src}" alt="${data.name}">
+                    <img src="${data.src}" alt="${data.name} — ${data.spec}" loading="lazy" decoding="async">
                 </div>
                 <div class="equip-card-body">
                     <div class="equip-spec">${data.spec}</div>
@@ -172,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const modalDesc = modalOverlay.querySelector('.equip-modal-desc');
 
         modalImg.src = data.src;
+        modalImg.alt = `${data.name} — ${data.spec}`;
         modalName.textContent = data.name;
         modalSpec.textContent = data.spec;
         modalDesc.textContent = data.desc;
@@ -196,6 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsSection = document.getElementById('stats');
     if (statsSection) {
         const stats = statsSection.querySelectorAll('.stat-n span');
+        // Keep meaningful values in the initial HTML for crawlers and no-JS visitors,
+        // then reset them so the existing count-up animation still runs when visible.
+        stats.forEach(stat => {
+            stat.textContent = '0';
+        });
         let started = false;
 
         const startCounter = () => {
