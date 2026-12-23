@@ -197,6 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsSection = document.getElementById('stats');
     if (statsSection) {
         const stats = statsSection.querySelectorAll('.stat-n span');
+        // Keep meaningful values in the initial HTML for crawlers and no-JS visitors,
+        // then reset them so the existing count-up animation still runs when visible.
+        stats.forEach(stat => {
+            stat.textContent = '0';
+        });
         let started = false;
 
         const startCounter = () => {
